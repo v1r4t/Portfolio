@@ -13,9 +13,14 @@ const COVER_SYMBOLS: Record<Project['coverPattern'], string> = {
   hazard: 'm-star',
 }
 
-export const ProjectsPanel: React.FC<{ projects: Project[] }> = React.memo(function ProjectsPanel({ projects }) {
-  const coverClasses = ['cover-a', 'cover-b', 'cover-c', 'cover-d']
+const COVER_CLASSES: Record<Project['coverPattern'], string> = {
+  lotus: 'cover-a',
+  peacock: 'cover-c',
+  elephant: 'cover-d',
+  hazard: 'cover-b',
+}
 
+export const ProjectsPanel: React.FC<{ projects: Project[] }> = React.memo(function ProjectsPanel({ projects }) {
   return (
     <section className="panel projects" id="projects" aria-labelledby="projects-title">
       <PanelArt variant="projects" />
@@ -28,11 +33,11 @@ export const ProjectsPanel: React.FC<{ projects: Project[] }> = React.memo(funct
           </h2>
         </header>
 
-        <Marquee text="SELECTED WORKS ✦ VOYAQ ✦ ARTHIQ ✦ JADAL ✦ NSDC" className="marquee-projects" />
+        <Marquee text="SELECTED WORKS ✦ VOYAQ ✦ JADAL ✦ NSDC" className="marquee-projects" />
 
         <div className="project-grid">
           {projects.map((project, index) => {
-            const coverClass = coverClasses[index % coverClasses.length]
+            const coverClass = COVER_CLASSES[project.coverPattern]
             return (
               <Link key={project.slug} href={`/projects/${project.slug}`} className="project-card" title="View complete case study">
                 <div className={`project-cover ${coverClass}`}>

@@ -772,7 +772,7 @@ html, body {
 .project-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: clamp(1.2rem, 2vw, 2rem);
   align-items: center;
 }
@@ -788,7 +788,6 @@ html, body {
 }
 .project-card:nth-child(2) { transform: rotate(0.5deg); }
 .project-card:nth-child(3) { transform: rotate(-0.4deg); }
-.project-card:nth-child(4) { transform: rotate(0.4deg); }
 .project-card:hover {
   transform: scale(1.025) rotate(0deg);
   box-shadow: 12px 12px 0 var(--t-ink);
