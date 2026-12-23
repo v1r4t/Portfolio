@@ -469,6 +469,135 @@ export const PROJECTS: Project[] = [
       ],
     },
   },
+  {
+    id: 'project-nsdc',
+    slug: 'nsdc',
+    title: 'NSDC',
+    subtitle: 'National Student Data Corps, as a desktop in the browser',
+    category: 'Web Engineering',
+    year: '2026',
+    description:
+      'The live chapter site for NSDC at Amrita Bengaluru — a retro desktop in the browser for events, registrations, projects, team and recruitment.',
+    tags: ['Community', 'Cloudflare Workers', 'D1'],
+    themeColor: '#000080',
+    accentColor: '#008080',
+    coverPattern: 'elephant',
+    links: {
+      live: 'https://nsdcaseb.xyz',
+    },
+    caseStudy: {
+      client: 'National Student Data Corps — Amrita Bengaluru',
+      timeline: '2024 — present',
+      role: 'Vice President, NSDC Amrita Bengaluru',
+      status: 'Active — live at nsdcaseb.xyz',
+      overview:
+        'NSDC — the National Student Data Corps chapter at Amrita Vishwa Vidyapeetham, Bengaluru — presented as a desktop you boot in the browser. Instead of a scrolling brochure, the site is modelled on a retro desktop: icons and windows for events, projects, team, achievements, archive and recruitment. The chapter was founded in August 2024 as an institutional chapter of the National Student Data Corps (part of the Northeast Big Data Innovation Hub at Columbia University), mentored by Dr. Peeta Basa Pati. I serve as a Vice President of the chapter (cohort 2025).',
+      challenge:
+        'A student chapter running industry talks, cybersecurity sessions, a multi-module data science bootcamp, hackathon teams and recruitment needs one home students can actually use. Events, registration windows, projects, the team and achievements otherwise scatter across posts, chats and forms — and go stale between semesters.',
+      constraints: [
+        'Students arrive on phones and campus networks, and need event details and registration windows at a glance.',
+        'Content changes every semester — events open and close, projects ship, office bearers change — without a developer redeploying the site.',
+        'Registration and recruitment need accounts and time-boxed windows, not static forms.',
+        'It still has to feel like a place students want to open, not a noticeboard PDF.',
+      ],
+      solution:
+        'A retro desktop in the browser: a windowed SPA where each chapter section is an app — Events for registrations, Projects, Team, Achievements, Archive and Recruit — backed by same-origin APIs for content, events, projects and site settings, with an admin console so the chapter maintains it directly.',
+      features: [
+        {
+          title: 'Chapter desktop',
+          description:
+            'Boot into a desktop with icons, windows and a menu bar. Each section opens as its own app, including a Welcome window that introduces NSDC.',
+        },
+        {
+          title: 'Events and registrations',
+          description:
+            'Per-event pages with venues, capacity and registration windows, so students can see what is open, what is full, and what has closed.',
+        },
+        {
+          title: 'Projects showcase',
+          description:
+            'Chapter builds — Jadal, Voyaq, Laya, a custom GPU for LLM inference, Event Scan and JARVIS — each with its own project page.',
+        },
+        {
+          title: 'Team and achievements',
+          description:
+            'Office bearers and the chapter record in one place: founded August 2024, a multi-module bootcamp completed through mid-2026, and BUG TO BREACH drawing 190 students.',
+        },
+        {
+          title: 'Recruitment',
+          description:
+            'A dedicated recruit route driven by a site-level recruitment flag, so the chapter can open and close recruitment without a site change.',
+        },
+        {
+          title: 'Archive',
+          description:
+            'Past events and work kept in an archive app instead of disappearing when the next semester starts.',
+        },
+      ],
+      architecture: [
+        {
+          title: 'Windowed SPA front end',
+          description:
+            'A Vite-built single-page app renders the desktop shell. Routes mirror the apps: /registrations, /projects, /team, /achievements, /archive, /recruit and /about.',
+        },
+        {
+          title: 'Cloudflare Worker + D1 API',
+          description:
+            'Same-origin endpoints (/api/content, /api/events, /api/projects, /api/site) serve the chapter content — the same Cloudflare Worker and D1 stack the site’s Event Scan project runs on.',
+        },
+        {
+          title: 'Admin console',
+          description:
+            'A framed admin app with authenticated writes maintains events, projects and content, so updates land without a code deploy.',
+        },
+      ],
+      decisions: [
+        {
+          title: 'A desktop, not a brochure',
+          choice: 'Model the whole chapter site as a retro desktop with windows and icons.',
+          why:
+            'A student tech community should feel like software, not a pamphlet. The desktop metaphor makes browsing the chapter feel native to the group’s identity — and gives a no-JavaScript fallback a simple, readable shape.',
+          tradeoff:
+            'The metaphor needs JavaScript and more UI state than a static page, so window management and fallbacks have to be handled deliberately.',
+        },
+        {
+          title: 'Content lives in the API',
+          choice: 'Serve sections, events and projects from the API rather than hard-coding pages.',
+          why:
+            'Semesters turn over fast. When content is data, bearers can publish a new event, close registrations or add a project from the admin console instead of waiting on a deploy.',
+          tradeoff:
+            'An authenticated admin surface and data model to secure and maintain, where a static site would have needed neither.',
+        },
+        {
+          title: 'Registration is a window, not a form',
+          choice: 'Gate event registration behind accounts and open/close windows with capacity tracking.',
+          why:
+            'Events have real capacity and real deadlines. A window with spots-left state is fairer and clearer than a form that accepts responses after the room is full.',
+          tradeoff:
+            'Sign-up friction for attendees, and registration state to keep consistent across events.',
+        },
+      ],
+      deliverables: [
+        'Chapter desktop (windowed SPA)',
+        'Events and registration pages',
+        'Projects showcase with detail pages',
+        'Team, achievements and archive',
+        'Recruitment page',
+        'Admin console for chapter content',
+      ],
+      toolsUsed: ['Vite', 'JavaScript', 'Cloudflare Workers', 'D1'],
+      metrics: [
+        { value: '6', label: 'Projects showcased' },
+        { value: '190', label: 'Students at BUG TO BREACH' },
+        { value: '8', label: 'Desktop sections' },
+      ],
+      nextSteps: [
+        'Keep events and projects current through the admin console each semester',
+        'Open recruitment cycles through the Recruit app as cohorts turn over',
+        'Grow the archive as more events and builds complete',
+      ],
+    },
+  },
 ]
 
 export const getProject = (slug: string): Project | undefined =>

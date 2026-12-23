@@ -14,7 +14,7 @@ const COVER_SYMBOLS: Record<Project['coverPattern'], string> = {
 }
 
 export const ProjectsPanel: React.FC<{ projects: Project[] }> = React.memo(function ProjectsPanel({ projects }) {
-  const coverClasses = ['cover-a', 'cover-b', 'cover-c']
+  const coverClasses = ['cover-a', 'cover-b', 'cover-c', 'cover-d']
 
   return (
     <section className="panel projects" id="projects" aria-labelledby="projects-title">
@@ -28,7 +28,7 @@ export const ProjectsPanel: React.FC<{ projects: Project[] }> = React.memo(funct
           </h2>
         </header>
 
-        <Marquee text="SELECTED WORKS ✦ VOYAQ ✦ ARTHIQ ✦ JADAL" className="marquee-projects" />
+        <Marquee text="SELECTED WORKS ✦ VOYAQ ✦ ARTHIQ ✦ JADAL ✦ NSDC" className="marquee-projects" />
 
         <div className="project-grid">
           {projects.map((project, index) => {

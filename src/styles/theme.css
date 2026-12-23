@@ -772,7 +772,7 @@ html, body {
 .project-grid {
   flex: 1;
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: clamp(1.2rem, 2vw, 2rem);
   align-items: center;
 }
@@ -788,6 +788,7 @@ html, body {
 }
 .project-card:nth-child(2) { transform: rotate(0.5deg); }
 .project-card:nth-child(3) { transform: rotate(-0.4deg); }
+.project-card:nth-child(4) { transform: rotate(0.4deg); }
 .project-card:hover {
   transform: scale(1.025) rotate(0deg);
   box-shadow: 12px 12px 0 var(--t-ink);
@@ -804,6 +805,7 @@ html, body {
 .cover-a { background: var(--t-yellow); }
 .cover-b { background: var(--t-turquoise); }
 .cover-c { background: var(--t-blue); }
+.cover-d { background: var(--t-red); }
 .cover-num {
   position: absolute;
   top: 0.6rem;
@@ -814,7 +816,8 @@ html, body {
   color: var(--t-ink);
   opacity: 0.7;
 }
-.cover-c .cover-num { color: var(--t-paper); opacity: 0.85; }
+.cover-c .cover-num,
+.cover-d .cover-num { color: var(--t-paper); opacity: 0.85; }
 .cover-flower {
   font-size: clamp(3rem, 6vw, 5rem);
   color: var(--t-red);
